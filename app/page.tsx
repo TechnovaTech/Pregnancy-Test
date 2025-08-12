@@ -3,21 +3,40 @@
 import { useState, useEffect } from 'react'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { TestTube, Stethoscope, ChevronDown, Menu, X, Phone, MapPin, Clock, MessageCircle, Heart, CreditCard } from 'lucide-react'
+import { TestTube, Stethoscope, ChevronDown, Menu, X, Phone, MapPin, Clock, MessageCircle, Heart, CreditCard, Send, Baby } from 'lucide-react'
 import Image from "next/image"
 import Link from "next/link"
+
 import { useLanguage } from './contexts/language-context'
-import ChatUI from '@/components/chat-ui'
+
 
 export default function HomePage() {
   const { language, translations } = useLanguage()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
   const [isChatOpen, setIsChatOpen] = useState(false)
+  const [showChatForm, setShowChatForm] = useState(true)
+  const [chatFormData, setChatFormData] = useState({ name: '', contact: '', age: '' })
+  const [messages, setMessages] = useState([])
+  const [currentMessage, setCurrentMessage] = useState('')
+
 
   useEffect(() => {
     setIsVisible(true)
   }, [])
+
+  const handleSendMessage = () => {
+    if (currentMessage.trim()) {
+      setMessages(prev => [...prev, { text: currentMessage, isUser: true }])
+      setCurrentMessage('')
+      
+      // Auto reply after 1 second
+      setTimeout(() => {
+        const replyMessage = language === 'es' ? '¡Gracias por tu mensaje! Nuestro equipo te responderá pronto.' : 'Thank you for your message. Our team will get back to you soon!'
+        setMessages(prev => [...prev, { text: replyMessage, isUser: false }])
+      }, 1000)
+    }
+  }
 
   const services = [
     {
@@ -62,8 +81,8 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-emerald-100/50 shadow-lg">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <Link href="/" className="text-2xl font-bold text-emerald-600 hover:text-emerald-700 transition-all duration-300 transform hover:scale-105">
-              {language === 'es' ? 'PruebaEmbarazoGratisAZ' : 'FreePregnancyTestAZ'}
+            <Link href="/" className="text-lg md:text-xl lg:text-2xl font-bold bg-gradient-to-r from-emerald-500 to-blue-600 bg-clip-text text-transparent hover:from-emerald-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105">
+              {language === 'es' ? 'Prueba Embarazo Gratis Arizona' : 'Free Pregnancy Test Arizona'}
             </Link>
             
             {/* Desktop Navigation */}
@@ -76,6 +95,11 @@ export default function HomePage() {
                 {translations.nav.home}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all duration-300 group-hover:w-full"></span>
               </Link>
+
+              <Link href="/blog" className="text-gray-700 hover:text-emerald-600 transition-all duration-300 font-medium relative group">
+                {translations.nav.blog}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all duration-300 group-hover:w-full"></span>
+              </Link>
               <button
                 onClick={() => setIsChatOpen(true)}
                 className="text-gray-700 hover:text-emerald-600 transition-all duration-300 font-medium relative group flex items-center space-x-1"
@@ -84,10 +108,6 @@ export default function HomePage() {
                 <span>Chat</span>
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all duration-300 group-hover:w-full"></span>
               </button>
-              <Link href="/blog" className="text-gray-700 hover:text-emerald-600 transition-all duration-300 font-medium relative group">
-                {translations.nav.blog}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all duration-300 group-hover:w-full"></span>
-              </Link>
               <LanguageDropdown />
             </nav>
 
@@ -111,6 +131,10 @@ export default function HomePage() {
                 <Link href="/" className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
                   {translations.nav.home}
                 </Link>
+
+                <Link href="/blog" className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
+                  {translations.nav.blog}
+                </Link>
                 <button
                   onClick={() => setIsChatOpen(true)}
                   className="text-gray-700 hover:text-emerald-600 transition-colors font-medium flex items-center space-x-2 text-left"
@@ -118,9 +142,6 @@ export default function HomePage() {
                   <MessageCircle className="w-4 h-4" />
                   <span>Chat</span>
                 </button>
-                <Link href="/blog" className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
-                  {translations.nav.blog}
-                </Link>
                 <LanguageDropdown />
               </div>
             </nav>
@@ -145,7 +166,7 @@ export default function HomePage() {
             <div className={`transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
             }`}>
-              <div className="relative group">
+              <div className="relative group mb-8">
                 <div className="absolute inset-0 bg-gradient-to-r from-emerald-400/20 to-orange-400/20 rounded-3xl transform rotate-3 group-hover:rotate-6 transition-transform duration-500"></div>
                 <Image
                   src="/pregnant-woman-holding-belly.png"
@@ -156,6 +177,37 @@ export default function HomePage() {
                 />
                 <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-gradient-to-r from-emerald-500 to-orange-500 rounded-full flex items-center justify-center shadow-lg animate-pulse-glow">
                   <TestTube className="h-12 w-12 text-white" />
+                </div>
+              </div>
+              
+              {/* Statistics Cards */}
+              <div className={`grid grid-cols-2 gap-4 transition-all duration-1000 delay-900 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              }`}>
+                <div className="bg-white p-4 rounded-xl shadow-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-gray-800">{translations.stats.yearsOfService}</h3>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="bg-white p-4 rounded-xl shadow-lg">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-gray-800">{translations.stats.testsProvided}</h3>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -176,7 +228,7 @@ export default function HomePage() {
               </p>
               
               {/* Hero Points */}
-              <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 transition-all duration-1000 delay-700 ${
+              <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 transition-all duration-1000 delay-700 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}>
                 {translations.hero.points.map((point, index) => {
@@ -197,6 +249,37 @@ export default function HomePage() {
                   )
                 })}
               </div>
+              
+              {/* Staff Cards */}
+              <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 transition-all duration-1000 delay-800 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              }`}>
+                <div className="bg-white/90 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-emerald-100">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-12 h-12 bg-teal-500 rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold text-sm">NP</span>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-800">Julie Denton</h3>
+                      <p className="text-gray-600 text-sm">{language === 'es' ? 'Enfermera Especializada' : 'Nurse Practitioner'}</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="bg-white/90 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-emerald-100">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-12 h-12 bg-teal-500 rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold text-sm">PA</span>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-800">Kylee Tate</h3>
+                      <p className="text-gray-600 text-sm">{language === 'es' ? 'Asistente Médico' : 'Physician Assistant'}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+
             </div>
           </div>
         </div>
@@ -243,66 +326,64 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-emerald-900/20 to-orange-900/20 animate-gradient-shift"></div>
         
         <div className="container mx-auto px-4 relative z-10">
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-8 mb-8">
             {/* Company Info */}
             <div className="animate-fade-in-up">
               <h3 className="text-xl font-bold mb-4 text-emerald-400">
-                {translations.footer.companyName}
+                Free Pregnancy Test Arizona
               </h3>
               <p className="text-gray-300 leading-relaxed mb-4">
-                {translations.footer.description}
+                Providing compassionate pregnancy care and support services to women in Arizona.
               </p>
             </div>
             
-            {/* Quick Links */}
-            <div className="animate-fade-in-up delay-200">
-              <h4 className="font-bold mb-4 text-orange-400">{translations.footer.quickLinks}</h4>
-              <div className="space-y-2">
-                <Link href="/" className="block text-gray-300 hover:text-emerald-400 transition-all duration-300 transform hover:translate-x-2">
-                  {translations.nav.home}
-                </Link>
-                <button
-                  onClick={() => setIsChatOpen(true)}
-                  className="block text-gray-300 hover:text-emerald-400 transition-all duration-300 transform hover:translate-x-2 text-left"
-                >
-                  Chat
-                </button>
-                <Link href="/blog" className="block text-gray-300 hover:text-emerald-400 transition-all duration-300 transform hover:translate-x-2">
-                  {translations.nav.blog}
-                </Link>
-              </div>
-            </div>
-
             {/* Contact Info */}
-            <div className="animate-fade-in-up delay-400">
-              <h4 className="font-bold mb-4 text-orange-400">{translations.footer.contact}</h4>
+            <div className="animate-fade-in-up delay-200">
+              <h4 className="font-bold mb-4 text-orange-400">Contact Us</h4>
               <div className="space-y-3">
                 <div className="flex items-center space-x-3 text-gray-300">
                   <Phone className="h-4 w-4 text-emerald-400" />
                   <div>
-                    <p className="text-sm text-gray-400">{translations.footer.phone}</p>
+                    <p className="text-sm text-gray-400">Phone</p>
                     <p>(623) 555-0123</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-3 text-gray-300">
                   <MapPin className="h-4 w-4 text-emerald-400" />
                   <div>
-                    <p className="text-sm text-gray-400">{translations.footer.address}</p>
-                    <p>Phoenix, AZ 85001</p>
+                    <p className="text-sm text-gray-400">Address</p>
+                    <p>4700 N 51st Ave #5, Phoenix, AZ 85031, USA</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-3 text-gray-300">
                   <Clock className="h-4 w-4 text-emerald-400" />
                   <div>
-                    <p className="text-sm text-gray-400">{translations.footer.hours}</p>
-                    <p>{language === 'es' ? 'Lun-Vie 8AM-5PM' : 'Mon-Fri 8AM-5PM'}</p>
+                    <p className="text-sm text-gray-400">Hours</p>
+                    <p>Mon-Fri 8AM-5PM</p>
                   </div>
                 </div>
               </div>
             </div>
+
+            {/* Map */}
+            <div className="animate-fade-in-up delay-400">
+              <h4 className="font-bold mb-4 text-orange-400">Find Us</h4>
+              <div className="rounded-lg overflow-hidden shadow-lg border border-gray-600">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.8!2d-112.1667!3d33.5333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x872b6e0c7b8b8b8b%3A0x1234567890abcdef!2s4700%20N%2051st%20Ave%20%235%2C%20Phoenix%2C%20AZ%2085031%2C%20USA!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
+                  width="100%"
+                  height="200"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Our Location"
+                ></iframe>
+              </div>
+            </div>
           </div>
           
-          <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 animate-fade-in-up delay-600">
+          <div className="border-t border-gray-700 pt-8 text-center text-gray-400 animate-fade-in-up delay-800">
             <p>&copy; 2024 {translations.footer.companyName}. {translations.footer.rights}</p>
           </div>
         </div>
@@ -311,25 +392,110 @@ export default function HomePage() {
       {/* Floating Chat Button */}
       <button
         onClick={() => setIsChatOpen(true)}
-        className="fixed bottom-6 right-6 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-lg flex items-center justify-center z-50 transition-all duration-300 transform hover:scale-110 animate-pulse-glow"
+        className="fixed bottom-6 right-6 w-14 h-14 bg-green-700 hover:bg-green-800 text-white rounded-full shadow-lg flex items-center justify-center z-50 transition-all duration-300 transform hover:scale-110 animate-pulse-glow"
       >
         <MessageCircle className="w-6 h-6" />
       </button>
 
       {/* Chat UI */}
       {isChatOpen && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="relative">
-            <button
-              onClick={() => setIsChatOpen(false)}
-              className="absolute -top-2 -right-2 w-8 h-8 bg-gray-800 text-white rounded-full flex items-center justify-center z-10"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <ChatUI />
+        <div className="fixed bottom-20 right-6 z-50">
+          <div className="bg-white rounded-xl shadow-2xl w-80 h-96 flex flex-col">
+            <div className="flex items-center justify-between p-4 bg-green-700 text-white rounded-t-xl">
+              <h3 className="font-bold">{language === 'es' ? 'Chatea con Nosotros' : 'Chat with Us'}</h3>
+              <button
+                onClick={() => { setIsChatOpen(false); setShowChatForm(true); }}
+                className="w-8 h-8 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            
+            {showChatForm ? (
+              <div className="flex-1 p-4">
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{language === 'es' ? 'Nombre' : 'Name'}</label>
+                    <input
+                      type="text"
+                      value={chatFormData.name}
+                      onChange={(e) => setChatFormData({...chatFormData, name: e.target.value})}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      placeholder={language === 'es' ? 'Tu nombre' : 'Your name'}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{language === 'es' ? 'Contacto' : 'Contact'}</label>
+                    <input
+                      type="text"
+                      value={chatFormData.contact}
+                      onChange={(e) => setChatFormData({...chatFormData, contact: e.target.value})}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      placeholder={language === 'es' ? 'Teléfono o email' : 'Phone or email'}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{language === 'es' ? 'Edad' : 'Age'}</label>
+                    <input
+                      type="number"
+                      value={chatFormData.age}
+                      onChange={(e) => setChatFormData({...chatFormData, age: e.target.value})}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      placeholder={language === 'es' ? 'Tu edad' : 'Your age'}
+                    />
+                  </div>
+                  <button
+                    onClick={() => setShowChatForm(false)}
+                    disabled={!chatFormData.name || !chatFormData.contact || !chatFormData.age}
+                    className="w-full py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {language === 'es' ? 'Iniciar Chat' : 'Start Chat'}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="flex-1 p-4 bg-gray-50 overflow-y-auto">
+                  <div className="bg-white p-3 rounded-lg shadow-sm mb-3">
+                    <p className="text-sm text-gray-700">{language === 'es' ? `¡Hola ${chatFormData.name}! ¿Cómo podemos ayudarte hoy?` : `Hello ${chatFormData.name}! How can we help you today?`}</p>
+                  </div>
+                  {messages.map((msg, index) => (
+                    <div key={index} className={`mb-3 ${msg.isUser ? 'text-right' : 'text-left'}`}>
+                      <div className={`inline-block p-3 rounded-lg shadow-sm max-w-xs ${
+                        msg.isUser 
+                          ? 'bg-green-700 text-white' 
+                          : 'bg-white text-gray-700'
+                      }`}>
+                        <p className="text-sm">{msg.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="p-4 bg-green-700 rounded-b-xl">
+                  <div className="flex space-x-2">
+                    <input
+                      type="text"
+                      value={currentMessage}
+                      onChange={(e) => setCurrentMessage(e.target.value)}
+                      onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                      placeholder={language === 'es' ? 'Escribe tu mensaje...' : 'Type your message...'}
+                      className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-white"
+                    />
+                    <button 
+                      onClick={handleSendMessage}
+                      className="px-3 py-2 bg-white text-emerald-600 rounded-lg hover:bg-gray-100"
+                    >
+                      <Send className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
+
+
     </div>
   )
 }

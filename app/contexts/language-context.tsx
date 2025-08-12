@@ -26,6 +26,10 @@ const translations = {
         'Walk-in free pregnancy testing welcome'
       ]
     },
+    stats: {
+      yearsOfService: 'Over 20 years of service',
+      testsProvided: '30k+ free tests provided'
+    },
     services: {
       title: 'Our Services',
       subtitle: 'Compassionate care for women in West Phoenix, Buckeye, Tonopah, Glendale, Peoria, Surprise, Avondale, El Mirage, Gila Bend, Goodyear, Litchfield, Litchfield Park, Sun City West, Tolleson, Wickenburg, Youngtown and surrounding areas.',
@@ -35,7 +39,7 @@ const translations = {
       },
       ultrasound: {
         title: '$175 = Office Visit and Ultrasound',
-        description: 'Same-day ultrasound and obstetric consultation. Cash payment accepted, <span class="text-emerald-600 font-semibold">no referral needed</span>.'
+        description: 'Office Visit $75 + Ultrasound $100 = Total $175<br>Same-day ultrasound and obstetric consultation. Cash payment accepted, <span class="text-emerald-600 font-semibold">no referral needed</span>.'
       },
       wic: {
         title: 'Free WIC Referral',
@@ -85,6 +89,10 @@ const translations = {
         'Pruebas de embarazo gratuitas sin cita bienvenidas'
       ]
     },
+    stats: {
+      yearsOfService: 'Más de 20 años de servicio',
+      testsProvided: '30k+ pruebas gratuitas proporcionadas'
+    },
     services: {
       title: 'Nuestros Servicios',
       subtitle: 'Atención compasiva para mujeres en el oeste de Phoenix, Buckeye, Tonopah, Glendale, Peoria, Surprise, Avondale, El Mirage, Gila Bend, Goodyear, Litchfield, Litchfield Park, Sun City West, Tolleson, Wickenburg, Youngtown y áreas circundantes.',
@@ -94,7 +102,7 @@ const translations = {
       },
       ultrasound: {
         title: '$175 = Visita Médica y Ultrasonido',
-        description: 'Ultrasonido el mismo día y consulta obstétrica. Se acepta pago en efectivo, <span class="text-emerald-600 font-semibold">no se necesita referencia</span>.'
+        description: 'Visita Médica $75 + Ultrasonido $100 = Total $175<br>Ultrasonido el mismo día y consulta obstétrica. Se acepta pago en efectivo, <span class="text-emerald-600 font-semibold">no se necesita referencia</span>.'
       },
       wic: {
         title: 'Referencia WIC Gratuita',
